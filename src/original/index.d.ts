@@ -1,6 +1,6 @@
 /////////////////////////////////////////////////////////////////////////////
 //
-// Version: 2.1.2.0
+// Version: 2.1.3.0
 //
 /////////////////////////////////////////////////////////////////////////////
 
@@ -13,6 +13,7 @@
 /// <reference path="./runtime-spawn-enums/capstone.d.ts" />
 /// <reference path="./runtime-spawn-enums/common.d.ts" />
 /// <reference path="./runtime-spawn-enums/contaminated.d.ts" />
+/// <reference path="./runtime-spawn-enums/dough.d.ts" />
 /// <reference path="./runtime-spawn-enums/dry-lake.d.ts" />
 /// <reference path="./runtime-spawn-enums/dumbo.d.ts" />
 /// <reference path="./runtime-spawn-enums/eastwood.d.ts" />
@@ -42,10 +43,12 @@
 /* eslint-enable @typescript-eslint/triple-slash-reference */
 
 declare namespace mod {
+    //------------------------
     export const stringkeys: Any;
 
     export const strings: Any;
 
+    //------------------------
     export function Wait(n: number): Promise<void>;
 
     // Sets the value of a Variable.
@@ -171,10 +174,10 @@ declare namespace mod {
     // Enables or disables shooting for AI. (Only works for AI players)
     export function AIEnableShooting(player: Player, enable: boolean): void;
 
-    // Enables or disables targeting for AI. An AI unable to target cannot shoot, but will also not notice other soldiers. (Only works for AI players)
+    // Enables or disables targeting for AI. An AI unable to target cannot shoot, but will also not notice other soldiers (Only works for AI players)
     export function AIEnableTargeting(player: Player): void;
 
-    // Enables or disables targeting for AI. An AI unable to target cannot shoot, but will also not notice other soldiers. (Only works for AI players)
+    // Enables or disables targeting for AI. An AI unable to target cannot shoot, but will also not notice other soldiers (Only works for AI players)
     export function AIEnableTargeting(player: Player, enable: boolean): void;
 
     // Forces an AI player to fire or activate whatever weapon or gadget they are holding in their hands for a length of time.
@@ -212,7 +215,7 @@ declare namespace mod {
     // Clears the player's gadget instructions. (Only works for AI players)
     export function AIStopUsingGadget(player: Player): void;
 
-    // Sets the damage multiplier from AI players to actually players.
+    // Sets the damage multiplier from AI players to actualy players.
     export function SetAIToHumanDamageModifier(damageMultiplier: number): void;
 
     // Finds or initializes an Array on a provided Variable, and stores a provided value in that Array at the specified index.
@@ -344,14 +347,14 @@ declare namespace mod {
     // Set whether collision is enabled for the Free Camera. (Default true)
     export function SetFreeCameraCollisionForPlayer(player: Player, enabled: boolean): void;
 
-    // Sets the spectating filters. SpectatingGroup sets the selectable players in the spectating UI. ownSquadOnly and ownTeamOnly limit whether a player can spectate other squads/teams after currently spectated one is eliminated.
+    // Sets the spectating filters. SpectatingGroup sets the selectable players in the spectating UI. ownSquadOnly and ownTeamOnly limit whether a player can spectate other squads/teams after currently spectated one is eliminated
     export function SetSpectatingFiltersForAll(
         group: SpectatingGroup,
         ownSquadOnly: boolean,
         ownTeamOnly: boolean
     ): void;
 
-    // Sets the spectating filters. SpectatingGroup sets the selectable players in the spectating UI. ownSquadOnly and ownTeamOnly limit whether a player can spectate other squads/teams after currently spectated one is eliminated.
+    // Sets the spectating filters. SpectatingGroup sets the selectable players in the spectating UI. ownSquadOnly and ownTeamOnly limit whether a player can spectate other squads/teams after currently spectated one is eliminated
     export function SetSpectatingFiltersForPlayer(
         player: Player,
         group: SpectatingGroup,
@@ -377,13 +380,13 @@ declare namespace mod {
     // Enables or disables a player-specific screen effect.
     export function EnableScreenEffect(player: Player, screenEffect: ScreenEffects, enable: boolean): void;
 
-    // Customize parameters for ScreenEffects. Parameter values are shared to all players.
+    // Customise parameters for ScreenEffects. Parameter values are shared to all players.
     export function SetScreenEffectParameter(floatParameter: ScreenEffectFloatParameters, newValue: number): void;
 
-    // Customize parameters for ScreenEffects. Parameter values are shared to all players.
+    // Customise parameters for ScreenEffects. Parameter values are shared to all players.
     export function SetScreenEffectParameter(boolParameter: ScreenEffectBoolParameters, newValue: boolean): void;
 
-    // Customize parameters for ScreenEffects. Parameter values are shared to all players.
+    // Customise parameters for ScreenEffects. Parameter values are shared to all players.
     export function SetScreenEffectParameter(vectorParameter: ScreenEffectVectorParameters, newValue: Vector): void;
 
     // Enables or disables a visual effect.
@@ -428,7 +431,7 @@ declare namespace mod {
     // Sets the delay after destruction before an emplacement automatically respawn, if the feature is activated.
     export function SetEmplacementSpawnerRespawnTime(emplacementSpawner: EmplacementSpawner, respawnTime: number): void;
 
-    // Sets the distance its emplacement spawner for an emplacement to consider itself abandoned.
+    // Sets the distance its enplacement spawner for an emplacement to consider itself abandoned.
     export function SetEmplacementSpawnerSpawnerRadius(
         emplacementSpawner: EmplacementSpawner,
         keepAliveSpawnerRadius: number
@@ -489,10 +492,10 @@ declare namespace mod {
     export function SetGameModeCriteria(criteria: ScoreCriteria): void;
 
     // Sets the Initial Score for teams.
-    export function SetGameModeInitialScore(team: Team, initialScore: number): void;
+    export function SetGameModeInitialScore(team: Team, initialscore: number): void;
 
     // Sets the Initial Score for teams.
-    export function SetGameModeInitialScore(team: Team, initialScore: number, gameStageType: GameStageType): void;
+    export function SetGameModeInitialScore(team: Team, initialscore: number, gameStageType: GameStageType): void;
 
     // Sets the gamemode score of the provided Player or Team.
     export function SetGameModeScore(team: Team, newScore: number): void;
@@ -527,7 +530,7 @@ declare namespace mod {
     // Sets the duration the RingOfFire remains stable before Shrinking again.
     export function SetRingOfFireStableTime(ringOfFireId: RingOfFire, ringOfFireStableTime: number): void;
 
-    // Apply impulse and damage to objects within set radius of given point. Impulse direction from center point, unless specified with ImpulseDirection.
+    // Apply impulse and damage to objects within set radius of given point. Impulse direction from center point, unless specified with ImpulseDirection
     export function ApplyAreaImpulseAndDamage(
         center: Vector,
         radius: number,
@@ -535,7 +538,7 @@ declare namespace mod {
         damageAmount: number
     ): void;
 
-    // Apply impulse and damage to objects within set radius of given point. Impulse direction from center point, unless specified with ImpulseDirection.
+    // Apply impulse and damage to objects within set radius of given point. Impulse direction from center point, unless specified with ImpulseDirection
     export function ApplyAreaImpulseAndDamage(
         center: Vector,
         radius: number,
@@ -544,7 +547,18 @@ declare namespace mod {
         impulseDirection: Vector
     ): void;
 
-    // Apply impulse with given world position, direction and magnitude.
+    // Apply one off damage through DamageVolume  (optional impulse direction and magnitude override)
+    export function ApplyDamageVolume(
+        damageVolume: DamageVolume,
+        damage: number,
+        impulseDirection: Vector,
+        impulseMagnitude: number
+    ): void;
+
+    // Apply one off damage through DamageVolume  (optional impulse direction and magnitude override)
+    export function ApplyDamageVolume(damageVolume: DamageVolume, damage: number): void;
+
+    // Apply impulse  with given world position, direction and magnitude
     export function ApplyImpulse(vehicle: Vehicle, worldPosition: Vector, direction: Vector, magnitude: number): void;
 
     // Balances Team1 and Team2 while maintaining squad compositions, requires matching team and squad capacities.
@@ -558,6 +572,9 @@ declare namespace mod {
 
     // Enables or disables an interact point.
     export function EnableInteractPoint(interactPoint: InteractPoint, enable: boolean): void;
+
+    // Enables OnSpatialObjectDestroyed event for this SpatialObject
+    export function EnableSpatialObjectDestroyedEvent(object: SpatialObject, enabled: boolean): void;
 
     // Enables the Water object.
     export function EnableWater(enabled: boolean): void;
@@ -589,11 +606,20 @@ declare namespace mod {
     // Sends a move instruction to the Golmud Railway train.
     export function GolmudTrainSendMoveCommand(moveCommand: GolmudTrainMoveCommands): void;
 
-    // Request the system to evaluate if a straight line between two points is interrupted or not. Use OnRayCastHit and OnRayCastMissed to read the result.
+    // Request the system to evaluate if a straight line between two points is interupted or not. Use OnRayCastHit and OnRayCastMissed to read the result. Optional Raycast filter support combination of PhysicsCollisionCategory enum.
     export function RayCast(player: Player, start: Vector, stop: Vector): void;
 
-    // Request the system to evaluate if a straight line between two points is interrupted or not. Use OnRayCastHit and OnRayCastMissed to read the result.
+    // Request the system to evaluate if a straight line between two points is interupted or not. Use OnRayCastHit and OnRayCastMissed to read the result. Optional Raycast filter support combination of PhysicsCollisionCategory enum.
+    export function RayCast(player: Player, start: Vector, arg2: Vector, raycastFilter: RaycastFilter): void;
+
+    // Request the system to evaluate if a straight line between two points is interupted or not. Use OnRayCastHit and OnRayCastMissed to read the result. Optional Raycast filter support combination of PhysicsCollisionCategory enum.
     export function RayCast(start: Vector, stop: Vector): void;
+
+    // Request the system to evaluate if a straight line between two points is interupted or not. Use OnRayCastHit and OnRayCastMissed to read the result. Optional Raycast filter support combination of PhysicsCollisionCategory enum.
+    export function RayCast(start: Vector, stop: Vector, raycastFilter: RaycastFilter): void;
+
+    // Enable/disable ALL filters on a RaycastFilter
+    export function SetAllRaycastFilters(filter: RaycastFilter, enable: boolean): void;
 
     // Enables or disables different functionalities of a BlockingSphere object. This determines what happens to objects within its radius.
     export function SetBlockingSphereBoolParam(
@@ -604,6 +630,9 @@ declare namespace mod {
 
     // Sets the radius of a BlockingSphere. This determines the range of influence of all of its enabled functionalities.
     export function SetBlockingSphereRadius(blockingSphere: BlockingSphere, newRadius: number): void;
+
+    // Enable/disable filter on a RaycastFilter
+    export function SetRaycastFilter(filter: RaycastFilter, filterEnum: RaycastFilters, enable: boolean): void;
 
     // Sets the target player's team.
     export function SetTeam(player: Player, team: Team): void;
@@ -617,13 +646,13 @@ declare namespace mod {
     ): void;
 
     // Sets the Water beaufort Scale.
-    export function SetWaterBeaufortScale(beaufortScale: number): void;
+    export function SetWaterBeaufortScale(beaufortscale: number): void;
 
     // Sets the water height.
-    export function SetWaterLevel(waterLevel: number): void;
+    export function SetWaterLevel(waterlevel: number): void;
 
     // Sets the Water wave amplitude.
-    export function SetWaterWaveAmplitude(waveAmplitude: number): void;
+    export function SetWaterWaveAmplitude(waveamplitude: number): void;
 
     // Spawns a weapon or gadget at a LootSpawner.
     export function SpawnLoot(lootSpawner: LootSpawner, ammo: AmmoTypes): void;
@@ -646,13 +675,13 @@ declare namespace mod {
     // Unspawn an Object spawned using SpawnObject.
     export function UnspawnObject(obj: mod.Object): void;
 
-    // Deals a provided amount of damage to a target player. Can optionally specify damage giver.
+    // Deals a provided amount of damage to a target player. Can optionally specify damage giver..
     export function DealDamage(player: Player, damageAmount: number): void;
 
-    // Deals a provided amount of damage to a target player. Can optionally specify damage giver.
+    // Deals a provided amount of damage to a target player. Can optionally specify damage giver..
     export function DealDamage(player: Player, damageAmount: number, damageGiver: Player): void;
 
-    // Deals a provided amount of damage to a target vehicle. Can optionally specify damage giver.
+    // Deals a provided amount of damage to a target player. Can optionally specify damage giver..
     export function DealDamage(vehicle: Vehicle, damageAmount: number): void;
 
     // Revives a target player who is in the mandown state.
@@ -677,7 +706,7 @@ declare namespace mod {
     export function SetSoldierEffect(player: Player, soldierEffects: SoldierEffects, isEnabled: boolean): void;
 
     // Spots a target Player for all players for a specified duration of time (in seconds).
-    export function SpotTarget(targetPlayer: Player, duration: number, spotStatus: SpotStatus): void;
+    export function SpotTarget(targetplayer: Player, duration: number, spotStatus: SpotStatus): void;
 
     // Spots a target Player for all players for a specified duration of time (in seconds).
     export function SpotTarget(
@@ -688,13 +717,13 @@ declare namespace mod {
     ): void;
 
     // Spots a target Player for all players for a specified duration of time (in seconds).
-    export function SpotTarget(targetPlayer: Player, spotStatus: SpotStatus): void;
+    export function SpotTarget(targetplayer: Player, spotStatus: SpotStatus): void;
 
     // Spots a target Player for all players for a specified duration of time (in seconds).
     export function SpotTarget(targetPlayer: Player, spotterPlayer: Player, duration: number): void;
 
     // Spots a target Player for all players for a specified duration of time (in seconds).
-    export function SpotTarget(targetPlayer: Player, duration: number): void;
+    export function SpotTarget(targetplayer: Player, duration: number): void;
 
     // Gradually modifies the value of a Variable at a specified rate (value/second) until it reaches the provided limit.
     export function ChaseVariableAtRate(variable: Variable, limit: number, deltaPerSecond: number): void;
@@ -714,16 +743,16 @@ declare namespace mod {
     // Sets the capturing time for target capture point to the provided number.
     export function SetCapturePointCapturingTime(capturePoint: CapturePoint, capturingTime: number): void;
 
-    // Sets the neutralization time for target capture point to the provided number.
+    // Sets the neutralization time for target capture point  to the provided number.
     export function SetCapturePointNeutralizationTime(capturePoint: CapturePoint, neutralizationTime: number): void;
 
-    // Change the team controlling a capture point.
+    // Change the team controling a capture point.
     export function SetCapturePointOwner(capturePoint: CapturePoint, team: Team): void;
 
     // Sets the capture time multiplier for target capture point to the provided number.
     export function SetMaxCaptureMultiplier(capturePoint: CapturePoint, multiplier: number): void;
 
-    // Enables or disables a headquarter.
+    // Enables or disables a headquater.
     export function EnableHQ(hq: HQ, enable: boolean): void;
 
     // Enables or disables the provided objective.
@@ -745,16 +774,16 @@ declare namespace mod {
     export function GiveBombToPlayer(player: Player, bomb: Bomb): void;
 
     // Sets the fuse time for when the bomb is dropped to the ground before it blows up.
-    export function SetBombDropFuseTime(bomb: Bomb, dropFuseTime: number): void;
+    export function SetBombDropFuseTime(bomb: Bomb, dropfusetime: number): void;
 
     // Changes the Team that can pick-up the bomb.
     export function SetBombTeam(bomb: Bomb, team: Team): void;
 
     // Sets the world Icon global visibility, if set to enabled all teams can see the bomb carrier Icon, if set to disabled only the attacking team can.
-    export function SetBombWorldIconGlobalVisibility(bomb: Bomb, enabled: boolean): void;
+    export function SetBombWorldIconGlobalVisibility(bomb: Bomb, Enabled: boolean): void;
 
     // Sets the MCOM arm type, if set to default anyone on the opposing team can arm it, otherwise only the bomb carrier can.
-    export function SetMCOMArmType(mcom: MCOM, mcomArmType: MCOMArmType): void;
+    export function SetMCOMArmType(mcom: MCOM, mcomarmtype: MCOMArmType): void;
 
     // Determines the time needed by MCOM.
     export function SetMCOMFuseTime(mCOM: MCOM, fuseTime: number): void;
@@ -796,7 +825,7 @@ declare namespace mod {
         restrictInput: boolean
     ): void;
 
-    // Adds an Attachment to a Weapon Package created through CreateWeaponPackage. Will replace existing Attachments of the same type.
+    // Adds an Attachment to a Weapon Package created through CreateWeaponPackage. Will replace existing Attachments of the same type
     export function AddAttachmentToWeaponPackage(attachment: WeaponAttachments, weaponPackage: WeaponPackage): void;
 
     // Adds a Weapon or Gadget to a Soldier's loadout.
@@ -847,7 +876,7 @@ declare namespace mod {
     export function ForceManDown(player: Player): void;
 
     // Resupplies the target player using a provided ResupplyType.
-    export function Resupply(player: Player, resupplyType: ResupplyTypes): void;
+    export function Resupply(player: Player, ressuplyType: ResupplyTypes): void;
 
     // Sets the max health of a target player from 1 to 500.  The value will be multiplied by the target's max health multiplier.
     export function SetPlayerMaxHealth(player: Player, maxHealth: number): void;
@@ -858,7 +887,7 @@ declare namespace mod {
     // Sets the target player to skip the mandown state and go directly to the deploy screen when killed.
     export function SkipManDown(player: Player, skipManDown: boolean): void;
 
-    // Move the Object provided, Euler rotation optional.
+    // Move the Object provided, Euler rotation optional
     export function MoveObject(
         object:
             | Bomb
@@ -879,7 +908,7 @@ declare namespace mod {
         positionDelta: Vector
     ): void;
 
-    // Move the Object provided, Euler rotation optional.
+    // Move the Object provided, Euler rotation optional
     export function MoveObject(
         object:
             | Bomb
@@ -901,7 +930,7 @@ declare namespace mod {
         rotationDelta: Vector
     ): void;
 
-    // Moves the Object by the delta position and rotation over the time provided. Options to loop indefinitely and reverse.
+    // Moves the Object by the delta position and rotation over the time provided. Options to loop indefinitely and reverse
     export function MoveObjectOverTime(
         object:
             | Bomb
@@ -926,7 +955,7 @@ declare namespace mod {
         shouldReverse: boolean
     ): void;
 
-    // Orbits the Object around the provided transform over time. Optional orbitAxis otherwise transform's up vector is used.
+    // Orbits the Object around the provided transform over time. Optional orbitAxis otherwise transform's up vector is used
     export function OrbitObjectOverTime(
         object:
             | Bomb
@@ -952,7 +981,7 @@ declare namespace mod {
         clockwise: boolean
     ): void;
 
-    // Orbits the Object around the provided transform over time. Optional orbitAxis otherwise transform's up vector is used.
+    // Orbits the Object around the provided transform over time. Optional orbitAxis otherwise transform's up vector is used
     export function OrbitObjectOverTime(
         object:
             | Bomb
@@ -979,7 +1008,7 @@ declare namespace mod {
         orbitAxis: Vector
     ): void;
 
-    // Rotate the Object provided using Euler angles.
+    // Rotate the Object provided using Euler angles
     export function RotateObject(
         arg0:
             | Bomb
@@ -1000,7 +1029,7 @@ declare namespace mod {
         rotationDelta: Vector
     ): void;
 
-    // Sets the transform of the Object provided.
+    // Sets the transform of the Object provided
     export function SetObjectTransform(
         object:
             | Bomb
@@ -1021,7 +1050,7 @@ declare namespace mod {
         transform: Transform
     ): void;
 
-    // Sets the transform of the Object provided over the time provided. Options to loop indefinitely and reverse.
+    // Sets the transform of the Object provided over the time provided. Options to loop indefinitely and reverse
     export function SetObjectTransformOverTime(
         object:
             | Bomb
@@ -1045,7 +1074,7 @@ declare namespace mod {
         shouldReverse: boolean
     ): void;
 
-    // Stops the Over Time movement for the provided Object if one is active.
+    // Stops the Over Time movement for the provided Object if one is active
     export function StopActiveMovementForObject(
         object:
             | Bomb
@@ -1065,13 +1094,13 @@ declare namespace mod {
             | Player
     ): void;
 
-    // Enables the HUD UI for all objectives (Capture Points and MCOMs).
+    // Enables the HUD UI for all objectives (Capture Points and MCOMs)
     export function SetAllObjectivesUIEnabled(enabled: boolean): void;
 
     // Sets the type of HUD ticker to use.
     export function SetHUDTicker(ticker: GameModeTicker): void;
 
-    // Enables the HUD UI for an objective (Capture Points and MCOMs).
+    // Enables the HUD UI for an objective (Capture Points and MCOMs)
     export function SetObjectiveUIEnabled(objective: CapturePoint | HQ | Sector | MCOM, enabled: boolean): void;
 
     // Attaches a new UI Icon Widget to an object.
@@ -1079,7 +1108,7 @@ declare namespace mod {
         parentObject: mod.Object,
         image: WorldIconImages,
         verticalOffset: number,
-        iconColor: Vector,
+        iconColour: Vector,
         iconText: Message,
         visibility: Player | Team
     ): void;
@@ -1089,7 +1118,7 @@ declare namespace mod {
         parentObject: mod.Object,
         image: WorldIconImages,
         verticalOffset: number,
-        iconColor: Vector,
+        iconColour: Vector,
         iconText: Message
     ): void;
 
@@ -1136,7 +1165,7 @@ declare namespace mod {
     export function SetMessageForGameEventNotificationData(
         gameEventNotificationData: GameEventNotificationData,
         message: Message,
-        subMessage: Message
+        submessage: Message
     ): void;
 
     // Sets the Objective for a GameEventNotificationData
@@ -1169,11 +1198,9 @@ declare namespace mod {
     // Restricts a world icon to be visible only to a specific Player or Team.
     export function SetWorldIconOwner(worldIcon: WorldIcon, newPlayerOwner: Player): void;
 
+    // Deprecated. Please use SetObjectTransform instead.. Changes the location of a world icon.
     /**
-     * Changes the location of a world icon.
-     * @deprecated The method should not be used. Please use `SetObjectTransform` instead.
-     * @param worldIcon - The world icon to change the location of.
-     * @param newPosition - The new position of the world icon.
+     * @deprecated The method should not be used
      */
     export function SetWorldIconPosition(worldIcon: WorldIcon, newPosition: Vector): void;
 
@@ -1288,10 +1315,10 @@ declare namespace mod {
     // Sets the relative width of each column. Only works for custom scoreboards.
     export function SetScoreboardColumnWidths(column1Width: number): void;
 
-    // Sets the name that appears in the top-left corner of the scoreboard.
+    // Sets the name that appears in the top-left corner of the scoreboard
     export function SetScoreboardHeader(team1Name: Message, team2Name: Message): void;
 
-    // Sets the name that appears in the top-left corner of the scoreboard.
+    // Sets the name that appears in the top-left corner of the scoreboard
     export function SetScoreboardHeader(headerName: Message): void;
 
     // Sets the score in up to five distinct scores for the player. Only works for custom scoreboards.
@@ -1881,16 +1908,16 @@ declare namespace mod {
     // Cause a vehicle spawner to spawn one vehicle of the type it is currently set to.
     export function ForceVehicleSpawnerSpawn(vehicleSpawner: VehicleSpawner): void;
 
-    // Sets whether all vehicles are allowed in the Surrounding Area.
+    // Sets whether all vehicles are allowed in the Surrounding Area
     export function SetAllVehiclesAllowedInSurroundingArea(allowed: boolean): void;
 
     // Sets a multiplier on the normal map value of how high vehicles can go before their engines stop applying an upwards force.
     export function SetMaxVehicleHeightLimitScale(heightScale: number): void;
 
-    // Sets whether a vehicle is allowed in the Surrounding Area.
+    // Sets whether a vehicle is allowed in the Surrounding Area
     export function SetVehicleAllowedInSurroundingArea(vehicle: VehicleList, allowed: boolean): void;
 
-    // Sets whether a vehicle category is allowed in the Surrounding Area.
+    // Sets whether a vehicle category is allowed in the Surrounding Area
     export function SetVehicleCategoryAllowedInSurroundingArea(
         vehicleCategory: VehicleCategories,
         allowed: boolean
@@ -1946,6 +1973,8 @@ declare namespace mod {
 
     // Forces the specified player into the target vehicle at the provided seat number.  If the provided seat is -1, that player will be forced into the first available seat.
     export function ForcePlayerToSeat(player: Player, vehicle: Vehicle, seatNumber: number): void;
+
+    //------------------------
 
     // Get argument of subroutine at given index.
     export function GetArgument(subroutineArgIndex: number): Any;
@@ -2052,11 +2081,17 @@ declare namespace mod {
     // Returns true if the provided team is using soldiers from the specified faction.
     export function IsFaction(team: Team, factions: Factions): boolean;
 
+    // Returns a new RaycastFilter object with all values set to false
+    export function CreateRaycastFilter(): RaycastFilter;
+
     // Returns all objects of type AreaTrigger.
     export function GetAllAreaTriggers(): Array;
 
     // Returns all objects of type BlockingSphere.
     export function GetAllBlockingSpheres(): Array;
+
+    // Returns all objects of type DamageVolume.
+    export function GetAllDamageVolumes(): Array;
 
     // Returns all objects of type EmplacementSpawner.
     export function GetAllEmplacementSpawners(): Array;
@@ -2091,6 +2126,9 @@ declare namespace mod {
     // Returns the radius of a BlockingSphere.
     export function GetBlockingSphereRadius(blockingSphere: BlockingSphere): number;
 
+    // Returns the DamageVolume corresponding to the provided id.
+    export function GetDamageVolume(objId: number): DamageVolume;
+
     // Returns the EmplacementSpawner corresponding to the provided id.
     export function GetEmplacementSpawner(objId: number): EmplacementSpawner;
 
@@ -2105,6 +2143,9 @@ declare namespace mod {
 
     // Returns the id corresponding to the provided object.
     export function GetObjId(object: mod.Object): number;
+
+    // Returns if a specific raycast filter is enabled or not
+    export function GetRaycastFilter(filter: RaycastFilter, filterEnum: RaycastFilters): boolean;
 
     // Returns the spatial object corresponding to the provided id.
     export function GetSpatialObject(spatialObjectNumber: number): SpatialObject;
@@ -2133,43 +2174,7 @@ declare namespace mod {
     // Returns true if the provided map is the name of the current map.
     export function IsCurrentMap(maps: Maps): boolean;
 
-    // Spawns an object at runtime. Returns an object if the object supports it, otherwise undefined.
-    export function SpawnObject(
-        prefabEnum:
-            | RuntimeSpawn_Common
-            | RuntimeSpawn_Abbasid
-            | RuntimeSpawn_Aftermath
-            | RuntimeSpawn_Badlands
-            | RuntimeSpawn_Battery
-            | RuntimeSpawn_Capstone
-            | RuntimeSpawn_Contaminated
-            | RuntimeSpawn_Dumbo
-            | RuntimeSpawn_Eastwood
-            | RuntimeSpawn_FireStorm
-            | RuntimeSpawn_Limestone
-            | RuntimeSpawn_Outskirts
-            | RuntimeSpawn_Subsurface
-            | RuntimeSpawn_Tungsten
-            | RuntimeSpawn_Granite_Downtown
-            | RuntimeSpawn_Granite_Marina
-            | RuntimeSpawn_Granite_MilitaryRnD
-            | RuntimeSpawn_Granite_MilitaryStorage
-            | RuntimeSpawn_Granite_ResidentialNorth
-            | RuntimeSpawn_Granite_TechCenter
-            | RuntimeSpawn_Granite_Underground
-            | RuntimeSpawn_Sand
-            | RuntimeSpawn_GolmudRailway
-            | RuntimeSpawn_Plaza
-            | RuntimeSpawn_Isolated
-            | RuntimeSpawn_Ocean
-            | RuntimeSpawn_Atoll
-            | RuntimeSpawn_Granite_Carrier,
-        position: Vector,
-        rotation: Vector,
-        scale: Vector
-    ): Any;
-
-    // Spawns an object at runtime. Returns an object if the object supports it, otherwise undefined.
+    // Spawns an object at runtime. Returns an object id if the object supports it, otherwise -1
     export function SpawnObject(
         prefabEnum:
             | RuntimeSpawn_Common
@@ -2201,7 +2206,47 @@ declare namespace mod {
             | RuntimeSpawn_Atoll
             | RuntimeSpawn_Granite_Carrier
             | RuntimeSpawn_DryLake
-            | RuntimeSpawn_Paradise,
+            | RuntimeSpawn_Paradise
+            | RuntimeSpawn_Dough,
+        position: Vector,
+        rotation: Vector,
+        scale: Vector
+    ): Any;
+
+    // Spawns an object at runtime. Returns an object id if the object supports it, otherwise -1
+    export function SpawnObject(
+        prefabEnum:
+            | RuntimeSpawn_Common
+            | RuntimeSpawn_Abbasid
+            | RuntimeSpawn_Aftermath
+            | RuntimeSpawn_Badlands
+            | RuntimeSpawn_Battery
+            | RuntimeSpawn_Capstone
+            | RuntimeSpawn_Contaminated
+            | RuntimeSpawn_Dumbo
+            | RuntimeSpawn_Eastwood
+            | RuntimeSpawn_FireStorm
+            | RuntimeSpawn_Limestone
+            | RuntimeSpawn_Outskirts
+            | RuntimeSpawn_Subsurface
+            | RuntimeSpawn_Tungsten
+            | RuntimeSpawn_Granite_Downtown
+            | RuntimeSpawn_Granite_Marina
+            | RuntimeSpawn_Granite_MilitaryRnD
+            | RuntimeSpawn_Granite_MilitaryStorage
+            | RuntimeSpawn_Granite_ResidentialNorth
+            | RuntimeSpawn_Granite_TechCenter
+            | RuntimeSpawn_Granite_Underground
+            | RuntimeSpawn_Sand
+            | RuntimeSpawn_GolmudRailway
+            | RuntimeSpawn_Plaza
+            | RuntimeSpawn_Isolated
+            | RuntimeSpawn_Ocean
+            | RuntimeSpawn_Atoll
+            | RuntimeSpawn_Granite_Carrier
+            | RuntimeSpawn_DryLake
+            | RuntimeSpawn_Paradise
+            | RuntimeSpawn_Dough,
         position: Vector,
         rotation: Vector
     ): Any;
@@ -2296,7 +2341,7 @@ declare namespace mod {
     // Returns the cosine value of a specified angle in radians.
     export function CosineFromRadians(number: number): number;
 
-    // Creates a Transform from Position and Rotation Vectors.
+    // Creates a Transform from Position and Rotation Vectors
     export function CreateTransform(position: Vector, rotation: Vector): Transform;
 
     // Returns a vector composed of three provided 'X' (left), 'Y' (up), and 'Z' (forward) values.
@@ -2344,7 +2389,7 @@ declare namespace mod {
     // Returns a unit-length normalization of a vector.
     export function Normalize(vector: Vector): Vector;
 
-    // Returns the constant value 3.14159.
+    // Returns the constant value 3.14159
     export function Pi(): number;
 
     // Returns a value in degrees from a specified value in radians.
@@ -2380,10 +2425,9 @@ declare namespace mod {
     // Returns the tangent value of a specified angle in radians.
     export function TangentFromRadians(number: number): number;
 
+    // Returns an array of all capture points within a game.
     /**
-     * Returns an array of all capture points within a game.
-     * @deprecated The method should not be used.
-     * @returns Array of all capture points within a game.
+     * @deprecated The method should not be used
      */
     export function AllCapturePoints(): Array;
 
@@ -2432,16 +2476,15 @@ declare namespace mod {
     // Returns the Sector corresponding to the provided id.
     export function GetSector(objId: number): Sector;
 
-    // Return the average Portal processing frame time.
+    // Return the average  Portal processing frame time
     export function GetPortalAverageFrameTime(): number;
 
-    // Return average Server side frame time.
+    // Return average Server side frame time
     export function GetServerAverageFrameTime(): number;
 
+    // Returns an array of all players within a game.
     /**
-     * Returns an array of all players within a game.
-     * @deprecated The method should not be used.
-     * @returns Array of all players within a game.
+     * @deprecated The method should not be used
      */
     export function AllPlayers(): Array;
 
@@ -2550,10 +2593,10 @@ declare namespace mod {
     // Returns the transform vector of the provided object.
     export function GetObjectTransform(object: mod.Object): Transform;
 
-    // Returns the position of a Transform as a Vector.
+    // Returns the position of a Transform as a Vector
     export function GetTransformPosition(transform: Transform): Vector;
 
-    // Returns the rotation of a Transform as a Vector.
+    // Returns the rotation of a Transform as a Vector
     export function GetTransformRotation(transform: Transform): Vector;
 
     // Returns the leftward directional vector of (-1, 0, 0).
@@ -2589,7 +2632,7 @@ declare namespace mod {
     // Returns the 'Z' component of a provided vector.
     export function ZComponentOf(vector: Vector): number;
 
-    // Returns a new GameEventNotificationData.
+    // Returns a new GameEventNotificationData
     export function CreateGameEventNotificationData(): GameEventNotificationData;
 
     // Returns all objects of type WorldIcon.
@@ -2721,10 +2764,9 @@ declare namespace mod {
     // Returns a boolean indicating if the UI Widget exists.
     export function HasUIWidgetWithName(name: string): boolean;
 
+    // Returns an array of all vehicles within a game.
     /**
-     * Returns an array of all vehicles within a game.
-     * @deprecated The method should not be used.
-     * @returns Array of all vehicles within a game.
+     * @deprecated The method should not be used
      */
     export function AllVehicles(): Array;
 
@@ -2755,7 +2797,7 @@ declare namespace mod {
     // Returns a boolean indicating if the target seat index number of target vehicle is a occupied by a player.
     export function IsVehicleSeatOccupied(vehicle: Vehicle, number: number): boolean;
 
-    // Returns an array of all players inside a provided vehicle.
+    // Returns an array of all players inside a provided vehicle
     export function GetAllPlayersInVehicle(vehicle: Vehicle): Array;
 
     // Returns the player currently occupying the provided seat index number of the provided vehicle. Note: If no players are in the vehicle seat when this block is called, the returned player will be invalid.

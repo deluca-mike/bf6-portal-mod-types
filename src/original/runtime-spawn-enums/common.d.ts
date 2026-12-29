@@ -72,6 +72,7 @@ declare namespace mod {
         CrateMetal_01_B,
         CrateWeapon_01,
         CypressItalian_01_M_A,
+        DamageVolume,
         DecalStrip_01_1024,
         DecalStrip_01_2048,
         DecalStrip_01_512,

@@ -3,6 +3,7 @@
 /* eslint-enable @typescript-eslint/triple-slash-reference */
 
 declare namespace mod {
+    //------------------------
     namespace EventHandlerSignatures {
         export function OngoingGlobal(): void;
 
@@ -13,6 +14,8 @@ declare namespace mod {
         export function OngoingBomb(eventBomb: mod.Bomb): void;
 
         export function OngoingCapturePoint(eventCapturePoint: mod.CapturePoint): void;
+
+        export function OngoingDamageVolume(eventDamageVolume: mod.DamageVolume): void;
 
         export function OngoingEmplacementSpawner(eventEmplacementSpawner: mod.EmplacementSpawner): void;
 
@@ -237,6 +240,9 @@ declare namespace mod {
 
         // This will trigger when a RingOfFire changes size.
         export function OnRingOfFireZoneSizeChange(eventRingOfFire: mod.RingOfFire, eventNumber: number): void;
+
+        // This will trigger when a destructible SpatialObject that has been registered for this event is destroyed
+        export function OnSpatialObjectDestroyed(eventNumber: number): void;
 
         // This will trigger when an AISpawner spawns an AI Soldier.
         export function OnSpawnerSpawned(eventPlayer: mod.Player, eventSpawner: mod.Spawner): void;
